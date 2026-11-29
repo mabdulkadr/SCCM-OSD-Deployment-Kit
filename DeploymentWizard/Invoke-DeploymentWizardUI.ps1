@@ -1,4 +1,7 @@
 <#
+.TITLE
+    Invoke-DeploymentWizardUI - WPF wizard for SCCM OSD Task Sequences
+
 .SYNOPSIS
     Computer Deployment Wizard v1.1 — WPF-based SCCM deployment interface.
 
@@ -32,6 +35,24 @@
       - Styled WPF UI with card-based layout, accent bars, and status indicators
       - Secure credential handling (password masked, not logged)
       - SCCM Task Sequence variable output via COM Microsoft.SMS.TSEnvironment
+
+.TAGS
+    SCCM, OSD, WPF GUI, ActiveDirectory
+
+.PLATFORM
+    Windows
+
+.PERMISSIONS
+    AD credentials for authentication and OU browsing; rights to write SCCM Task Sequence variables via TSEnvironment
+
+.AUTHOR
+    Mohammad Abdelkader Omar
+
+.VERSION
+    1.0
+
+.CHANGELOG
+    1.0
 
 .PARAMETER CompanyName
     Organization name displayed in the window title, header, and dialogs.
@@ -88,10 +109,12 @@
 
     Fully customized deployment for Contoso Ltd with three software options.
 
+.LINK
+    README.md — User-facing documentation and setup guide
+    Start-DeploymentWizard.ps1 — SCCM Task Sequence wrapper script
+
 .NOTES
     File Name      : Invoke-DeploymentWizardUI.ps1
-    Version        : 1.0
-    Author         : IT Operations, Momar Tech
     Requirements   : PowerShell 5.1+, .NET Framework 4.6.2+, AD module optional
     WinPE Support   : Requires WinPE-PowerShell, WinPE-NetFX
 
@@ -110,11 +133,10 @@
     Exit Codes:
       0 = Deployment wizard completed successfully
       Non-zero = Error or cancellation (handled by wrapper script)
-
-.LINK
-    README.md — User-facing documentation and setup guide
-    Start-DeploymentWizard.ps1 — SCCM Task Sequence wrapper script
 #>
+
+#Requires -Version 5.1
+
 param(
     [string]$CompanyName    = "Momar Tech",                                    # Org name in UI title/header
     [string]$CompanyShort   = "MT",                                            # 2-3 char logo badge code

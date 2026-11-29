@@ -1,4 +1,7 @@
 <#!
+.TITLE
+    Schedule-PostOSD-Enrollment - Register a self-cleaning post-logon enrollment task
+
 .SYNOPSIS
     Registers a self-cleaning post-logon scheduled task that re-runs
     Invoke-PostOSDEnrollment.ps1.
@@ -24,6 +27,27 @@
     The post-logon task retries every 5 minutes for 30 minutes, which
     covers the AAD Connect sync gap and SCCM client warm-up. Place this
     step LAST in the task sequence.
+
+.TAGS
+    SCCM, OSD, Scheduled Task, Enrollment
+
+.PLATFORM
+    Windows
+
+.PERMISSIONS
+    Runs as SYSTEM in the SCCM Task Sequence context; rights to register and delete local scheduled tasks
+
+.AUTHOR
+    Mohammad Abdelkader Omar
+
+.VERSION
+    1.0
+
+.CHANGELOG
+    1.0
+
+.LASTUPDATE
+    2026-07-31
 
 .PARAMETER MainScriptPath
     Full path to Invoke-PostOSDEnrollment.ps1.
@@ -67,11 +91,10 @@
     - %LogPath%\PostOSDScheduler.log : Tab-separated registration log
 
 .NOTES
-    Author       : Mohammad Abdelkader
     Website      : momar.tech
-    Version      : 1.0
-    Last Updated : 2026-07-31
 #>
+
+#Requires -Version 5.1
 
 param(
     [string]$MainScriptPath     = (Join-Path $PSScriptRoot 'Invoke-PostOSDEnrollment.ps1'),

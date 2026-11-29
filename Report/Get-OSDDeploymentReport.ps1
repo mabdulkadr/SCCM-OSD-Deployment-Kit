@@ -1,4 +1,7 @@
 <#
+.TITLE
+    Get-OSDDeploymentReport - SCCM OSD deployment status report with HTML email
+
 .SYNOPSIS
     Get-OSDDeploymentReport.ps1 — OSD deployment status report with HTML email output.
 
@@ -30,6 +33,24 @@
     Email delivery is handled via Microsoft Graph API using the Exchange-Email-Sender
     Azure AD app registration (OAuth 2.0 client credentials flow), eliminating the need
     for legacy SMTP authentication.
+
+.TAGS
+    SCCM, OSD, Reporting, Microsoft Graph
+
+.PLATFORM
+    Windows
+
+.PERMISSIONS
+    Read access to the SMS site WMI namespace and Mail.Send application permission for the Graph app
+
+.AUTHOR
+    Mohammad Abdelkader Omar
+
+.VERSION
+    2.0
+
+.CHANGELOG
+    2.0 — Migrated from SMTP to Microsoft Graph API email delivery.
 
 .PARAMETER SccmServer
     SCCM site server hostname. Default: SCCM-PS.Momar.local
@@ -97,9 +118,9 @@
       1. -ClientSecret parameter (SecureString)
       2. $env:OSD_REPORT_CLIENT_SECRET environment variable
       3. -ClientSecretDefault parameter (built-in fallback)
-
-    Version: 2.0 — Migrated from SMTP to Microsoft Graph API email delivery.
 #>
+
+#Requires -Version 5.1
 
 [CmdletBinding()]
 param(

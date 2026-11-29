@@ -1,4 +1,7 @@
 <#
+.TITLE
+    Start-DeploymentWizard - SCCM Task Sequence wrapper for the deployment wizard
+
 .SYNOPSIS
     Computer Deployment Wizard — SCCM Task Sequence Wrapper v1.0
 
@@ -32,6 +35,24 @@
                                     Write-SCCMVariables (COM TSEnv)
                                           ↓
                                     Exit code + variables in SCCM log
+
+.TAGS
+    SCCM, OSD, Task Sequence, Wrapper
+
+.PLATFORM
+    Windows
+
+.PERMISSIONS
+    Rights to launch PowerShell from an SCCM Task Sequence and read Task Sequence variables via TSEnvironment
+
+.AUTHOR
+    Mohammad Abdelkader Omar
+
+.VERSION
+    1.0
+
+.CHANGELOG
+    1.0
 
 .PARAMETER CompanyName
     Organization name forwarded to the wizard. Default: "Momar Tech"
@@ -73,6 +94,11 @@
 
     Custom deployment for Contoso — overrides all organization-specific parameters.
 
+.LINK
+    Invoke-DeploymentWizardUI.ps1 — Main WPF wizard script
+    technical-architecture.md — Technical architecture reference
+    README.md — Full setup and configuration guide
+
 .INPUTS
     None. Parameters passed directly to the PowerShell process.
 
@@ -83,7 +109,6 @@
 
 .NOTES
     File Name    : Start-DeploymentWizard.ps1
-    Version      : 1.0
     Dependencies : Invoke-DeploymentWizardUI.ps1 (must be in same directory)
     Package      : Start-DeploymentWizard.ps1 + Invoke-DeploymentWizardUI.ps1
     WinPE        : WinPE-PowerShell (~45 MB), WinPE-NetFX (~195 MB)
@@ -101,12 +126,10 @@
        2. Select Start-DeploymentWizard.ps1 as the script name
        3. Ensure both Start-DeploymentWizard.ps1 and Invoke-DeploymentWizardUI.ps1 are in the package
       4. Configure step to continue on error if you want to handle wizard errors gracefully
-
-.LINK
-    Invoke-DeploymentWizardUI.ps1 — Main WPF wizard script
-    technical-architecture.md — Technical architecture reference
-    README.md — Full setup and configuration guide
 #>
+
+#Requires -Version 5.1
+
 param(
     [string]$CompanyName       = "Momar Tech",                                 # Org name forwarded to wizard
     [string]$CompanyShort      = "MT",                                         # Logo badge abbreviation

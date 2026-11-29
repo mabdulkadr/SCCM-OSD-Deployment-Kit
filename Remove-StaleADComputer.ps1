@@ -1,4 +1,7 @@
 <#
+.TITLE
+    Remove-StaleADComputer - Delete a stale AD computer object during SCCM OSD
+
 .SYNOPSIS
     Deletes a stale computer object from Active Directory if it exists.
     Runs in WinPE at the start of the SCCM OSD task sequence.
@@ -28,7 +31,28 @@
       - Name found in AD       -> delete object, exit 0
       - Name not found in AD   -> exit 0 (nothing to do)
       - All DCs unreachable    -> exit 1
+
+.TAGS
+    SCCM, OSD, ActiveDirectory, Cleanup
+
+.PLATFORM
+    Windows
+
+.PERMISSIONS
+    LDAP bind credentials with rights to delete AD computer objects (OSDJoinAccount / OSDJoinPassword)
+
+.AUTHOR
+    Mohammad Abdelkader Omar
+
+.EXAMPLE
+    powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\Remove-StaleADComputer.ps1
+    Runs in WinPE during the SCCM OSD task sequence to delete the stale AD object named by OSDComputerName.
+
+.NOTES
+    Runs in WinPE at the start of the SCCM OSD task sequence and reads the Microsoft.SMS.TSEnvironment COM object.
 #>
+
+#Requires -Version 5.1
 
 Add-Type -AssemblyName System.DirectoryServices.Protocols
 

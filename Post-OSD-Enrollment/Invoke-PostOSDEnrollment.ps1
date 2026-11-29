@@ -1,4 +1,7 @@
 ﻿<#!
+.TITLE
+    Invoke-PostOSDEnrollment - Silent post-OSD maintenance for SCCM Task Sequences
+
 .SYNOPSIS
     Post-OSD maintenance tasks for SCCM Task Sequence (silent, SYSTEM-safe).
 
@@ -20,6 +23,42 @@
       sequence. It registers a post-logon task that re-runs THIS script
       every 5 minutes for 30 minutes, then self-deletes the task, itself,
       and the script copies.
+
+.TAGS
+    SCCM, OSD, Entra ID, Intune, Co-Management
+
+.PLATFORM
+    Windows
+
+.PERMISSIONS
+    Runs as LOCAL SYSTEM in the SCCM Task Sequence context; requires domain membership and network access to DCs
+
+.AUTHOR
+    Mohammad Abdelkader Omar
+
+.VERSION
+    1.0
+
+.CHANGELOG
+    Changes v2.0 :
+      - Removed ALL in-script scheduled task creation (SCCMActionsRetry,
+        AzureADJoinRetry, TriggerEnrollment).
+      - Retries now delegated to Schedule-PostOSD-Enrollment.ps1, which
+        registers a post-logon task (every 5 min for 30 min, self-cleaning).
+      - Removed the 120-second in-script Entra join polling loop.
+      - IPv6 reboot flag is now set only when the registry value actually
+        changes (prevents repeated 3010 exits).
+    Changes v1.5 :
+      - Added SCCMActionsRetry delayed scheduled task (SCCM client warm-up)
+      - IPv6: added adapter-level disable via Disable-NetAdapterBinding
+      - Time: added PCs-only safety check, time-source verification
+      - Co-mgmt: added 3-tier WMI/Registry/MDM detection
+      - All scheduled tasks now use RepetitionDuration limit
+      - Replaced deprecated wuauclt.exe with usoclient.exe
+      - Improved inter-section dependency ordering
+
+.LASTUPDATE
+    2026-07-31
 
 .PARAMETER LogPath
     Directory for log output.
@@ -64,27 +103,10 @@
         -File Invoke-PostOSDEnrollment.ps1 -LogPath D:\Logs -TimeZone 'Pacific Standard Time'
 
 .NOTES
-    Author       : Mohammad Abdelkader
     Website      : momar.tech
-    Version      : 1.0
-    Last Updated : 2026-07-31
-    Changes v2.0 :
-      - Removed ALL in-script scheduled task creation (SCCMActionsRetry,
-        AzureADJoinRetry, TriggerEnrollment).
-      - Retries now delegated to Schedule-PostOSD-Enrollment.ps1, which
-        registers a post-logon task (every 5 min for 30 min, self-cleaning).
-      - Removed the 120-second in-script Entra join polling loop.
-      - IPv6 reboot flag is now set only when the registry value actually
-        changes (prevents repeated 3010 exits).
-    Changes v1.5 :
-      - Added SCCMActionsRetry delayed scheduled task (SCCM client warm-up)
-      - IPv6: added adapter-level disable via Disable-NetAdapterBinding
-      - Time: added PCs-only safety check, time-source verification
-      - Co-mgmt: added 3-tier WMI/Registry/MDM detection
-      - All scheduled tasks now use RepetitionDuration limit
-      - Replaced deprecated wuauclt.exe with usoclient.exe
-      - Improved inter-section dependency ordering
 #>
+
+#Requires -Version 5.1
 
 param(
     [string]$LogPath   = 'C:\IntuneLogs',

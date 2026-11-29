@@ -1,4 +1,7 @@
 ﻿<#
+.TITLE
+    SCCM-OSD-PreStaging - WPF tool for zero-touch SCCM device pre-staging
+
 .SYNOPSIS
     SCCM OSD Pre-Staging Tool v1.0 — Zero-Touch device pre-staging with AdminService REST API.
 
@@ -35,6 +38,24 @@
       - Language selection (English / Arabic) with OSDLanguage variable
       - SSL certificate bypass for self-signed SCCM environments
       - Professional WPF UI with card-based layout, accent bars, and status indicators
+
+.TAGS
+    SCCM, OSD, Pre-Staging, AdminService, WPF GUI
+
+.PLATFORM
+    Windows
+
+.PERMISSIONS
+    AD credentials for OU queries; SCCM AdminService rights to import devices and set OSD variables
+
+.AUTHOR
+    Mohammad Abdelkader Omar
+
+.VERSION
+    1.0
+
+.CHANGELOG
+    1.0
 
 .PARAMETER CompanyName
     Organization name displayed in the window title, header, and dialogs.
@@ -102,20 +123,21 @@
 
     Custom software list — only Chrome and VPN as options.
 
+.LINK
+    README.md — User-facing documentation and setup guide
+
 .NOTES
     File Name      : SCCM-OSD-PreStaging.ps1
-    Version        : 1.0
-    Author         : IT Operations, Momar Tech
     Requirements   : PowerShell 5.1+, .NET Framework 4.6.2+
                      SCCM AdminService must be enabled on the SMS Provider (HTTPS)
     Architecture   : Single-file — XAML, functions, and event handlers in one script
     UI Framework   : WPF (Windows Presentation Foundation) via XAML embedded string
     SCCM API       : AdminService REST API (ImportMachineEntry, SMS_MachineSettings via Invoke-RestMethod)
     LDAP Method    : System.DirectoryServices.Protocols.LdapConnection (pure .NET, no ADSI COM)
-
-.LINK
-    README.md — User-facing documentation and setup guide
 #>
+
+#Requires -Version 5.1
+
 param(
     [string]$CompanyName    = "Momar Tech",                                    # Org name in UI title/header
     [string]$CompanyShort   = "MT",                                            # 2-3 char logo badge code
