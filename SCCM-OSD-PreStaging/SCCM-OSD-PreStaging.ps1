@@ -14,11 +14,11 @@
     │ "Your Company Name"      │ -CompanyName    │ Organization name (UI title)   │
     │ "YC"                     │ -CompanyShort   │ 2-3 char logo badge code       │
     │ "IT Operations"          │ -Department     │ Department name in header      │
-    │ yourdomain.local         │ -DomainName     │ Active Directory domain FQDN   │
+    │ yourdomain.example.com         │ -DomainName     │ Active Directory domain FQDN   │
     │ OU=...,DC=...,DC=...     │ -SearchBase     │ LDAP root OU distinguished name│
-    │ dc01.yourdomain.local    │ -DomainController│ DC hostname for LDAP queries  │
+    │ dc01.yourdomain.example.com    │ -DomainController│ DC hostname for LDAP queries  │
     │ YC1                      │ -SccmSiteCode   │ Your SCCM 3-char site code     │
-    │ SCCM.yourdomain.local    │ -SccmServer     │ SMS Provider/AdminService FQDN │
+    │ SCCM.yourdomain.example.com    │ -SccmServer     │ SMS Provider/AdminService FQDN │
     │ "Your Company Name"      │ -OrgName        │ Written to OSDRegisteredOrgName│
     └──────────────────────────────────────────────────────────────────────────────┘
 
