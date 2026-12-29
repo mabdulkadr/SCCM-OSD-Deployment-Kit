@@ -114,6 +114,8 @@ if ($LASTEXITCODE -eq 3010 -and -not (Test-Path 'C:\Windows\Temp\PostOSD\RebootD
 
 This means the accelerator can safely signal "reboot needed for IPv6" without causing infinite reboot loops.
 
+> **⚠️ Caution:** The reboot command runs only on exit code `3010` **and** only when the `RebootDone.flag` file is absent. Keep both conditions exactly as shown; removing either one can cause repeated reboots. The `/t 60` delay is the only notice before the machine restarts.
+
 ---
 
 ## Troubleshooting
