@@ -313,6 +313,8 @@ if ($LASTEXITCODE -eq 3010 -and -not (Test-Path 'RebootDone.flag')) {
 
 This ensures exactly one reboot per deployment and avoids infinite loops.
 
+> **⚠️ Caution:** The `shutdown /r /t 60` in this pattern runs only when the accelerator exited `3010` (the IPv6 change really needs a reboot) **and** the `RebootDone.flag` file does not exist yet. Never remove the flag check: without it, the task sequence can loop reboots. The 60-second delay is the only warning before the restart, so do not shorten it in interactive deployments.
+
 ---
 
 ## 🛡 Design Principles
