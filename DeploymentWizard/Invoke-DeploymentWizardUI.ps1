@@ -14,10 +14,10 @@
     │ "Your Company Name"      │ -CompanyName    │ Organization name (UI title)    │
     │ "YC"                     │ -CompanyShort   │ 2-3 char logo badge code        │
     │ "IT Operations"          │ -Department     │ Department name in header       │
-    │ yourdomain.local         │ -DomainName     │ Active Directory domain FQDN    │
+    │ yourdomain.example.com         │ -DomainName     │ Active Directory domain FQDN    │
     │ OU=...,DC=...,DC=...     │ -SearchBase     │ LDAP root OU distinguished name │
-    │ dc01.yourdomain.local    │ -DomainController│ DC hostname for auth/LDAP      │
-    │ sccm.yourdomain.local    │ -SccmServer     │ SCCM MP hostname                │
+    │ dc01.yourdomain.example.com    │ -DomainController│ DC hostname for auth/LDAP      │
+    │ sccm.yourdomain.example.com    │ -SccmServer     │ SCCM MP hostname                │
     │ "Your Company Name"      │ -OrgName        │ Written to OSDRegisteredOrgName │
     └──────────────────────────────────────────────────────────────────────────────┘
 
