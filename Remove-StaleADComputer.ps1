@@ -12,10 +12,10 @@
     ┌─────────────────────────────────────────────────────────────────────────────┐
     │ PLACEHOLDER              │ LOCATION        │ DESCRIPTION                    │
     ├──────────────────────────┼─────────────────┼────────────────────────────────┤
-    │ dc01.yourdomain.local    │ FallbackDCs     │ Domain controller hostnames    │
-    │ dc02.yourdomain.local    │ FallbackDCs     │ (add as many as needed)        │
-    │ dc03.yourdomain.local    │ FallbackDCs     │                                │
-    │ dc04.yourdomain.local    │ FallbackDCs     │                                │
+    │ dc01.yourdomain.example.com    │ FallbackDCs     │ Domain controller hostnames    │
+    │ dc02.yourdomain.example.com    │ FallbackDCs     │ (add as many as needed)        │
+    │ dc03.yourdomain.example.com    │ FallbackDCs     │                                │
+    │ dc04.yourdomain.example.com    │ FallbackDCs     │                                │
     │ x.x.x.x                  │ DCFallbackIPs   │ Corresponding DC IP addresses  │
     └─────────────────────────────────────────────────────────────────────────────┘
 
