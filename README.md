@@ -350,7 +350,7 @@ These scripts are provided "as is", without warranty of any kind. Test every scr
 
 <div align="center">
 
-**⭐ If this toolkit saves you time, star the repo — it helps others find it.**
+⭐ ⭐ If this toolkit saves you time, star the repo — it helps others find it.**
 
 [Report an Issue](https://github.com/mabdulkadr/SCCM-OSD-Deployment-Kit/issues) · [momar.tech](https://momar.tech)
 
