@@ -7,6 +7,7 @@
 [![PowerShell](https://img.shields.io/badge/PowerShell-5.1%2B-blue?style=flat-square&logo=powershell&logoColor=white)](https://learn.microsoft.com/en-us/powershell/)
 [![Platform](https://img.shields.io/badge/Platform-Windows%2010%2F11-lightgrey?style=flat-square)](#%EF%B8%8F-requirements)
 [![SCCM](https://img.shields.io/badge/SCCM-MECM%20CB%201902%2B-orange?style=flat-square)](#-overview)
+[![CI](https://github.com/mabdulkadr/SCCM-OSD-Deployment-Kit/actions/workflows/ci.yml/badge.svg)](https://github.com/mabdulkadr/SCCM-OSD-Deployment-Kit/actions)
 [![License](https://img.shields.io/badge/License-MIT-green?style=flat-square)](LICENSE)
 
 </div>
@@ -330,6 +331,8 @@ See [CONTRIBUTING.md](CONTRIBUTING.md). Please open an issue before large change
 GitHub: [@mabdulkadr](https://github.com/mabdulkadr)
 
 Website: [momar.tech](https://momar.tech)
+
+Tool page: [SCCM OSD Deployment Kit on momar.tech](https://www.momar.tech/p/sccm-osd-deployment-kit-tool.html)
 
 ---
 
